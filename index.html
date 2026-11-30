@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+    <header>
+        <section id="head">
+            <a href="profile.html" data-role="student">
+                <i class="fa-solid fa-user"></i>
+            </a>
+            <button id="theme-toggle">Toggle Theme</button>
+            <h2>Login &amp; Registration</h2>
+            <a href="#" class="logout-link" data-role="student admin">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </section>
+        <hr color="#555">
+    </header>
+    <div id="global">
+        <nav id="navigation">
+                <ul>
+                    <li data-role="student">
+                        <a href="dashboard.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="courses.html">
+                            <i class="fa-solid fa-book"></i>
+                            <span>Courses</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="schedule.html">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>My Schedule</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="profile.html">
+                            <i class="fa-solid fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="admin">
+                        <a href="admin.html">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>Admin Panel</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="guest">
+                        <a href="index.html">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>Login</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student admin">
+                        <a href="#" class="logout-link">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+        </nav>
+       <main>
+<div class="auth-box">
+    <div class="tabs">
+        <button class="tab active" data-form="student-login">Student Login</button>
+        <button class="tab" data-form="signup">New Student Sign-Up</button>
+        <button class="tab" data-form="admin-login">Admin Login</button>
+    </div>
+    <p id="msg" class="msg"></p>
+
+    <form id="student-login" class="form auth-form">
+        <label>Student ID</label>
+        <input type="text" id="l-id" required>
+        <label>Password</label>
+        <input type="password" id="l-pass" required>
+        <button class="btn" type="submit">Login</button>
+    </form>
+
+    <form id="signup" class="form auth-form" style="display:none">
+        <label>Student ID</label>
+        <input type="text" id="s-id" required>
+        <label>Full Name</label>
+        <input type="text" id="s-name" required>
+        <label>University Email</label>
+        <input type="email" id="s-email" placeholder="name@cu.edu.eg" required>
+        <label>Major</label>
+        <select id="s-major" required>
+            <option>Computer Science</option>
+            <option>Information Systems</option>
+            <option>Information Technology</option>
+            <option>Artificial Intelligence</option>
+        </select>
+        <label>Completed Prerequisites</label>
+        <div id="prereq-list" class="check-row"></div>
+        <label>Password</label>
+        <input type="password" id="s-pass" required>
+        <button class="btn" type="submit">Create Account</button>
+    </form>
+
+    <form id="admin-login" class="form auth-form" style="display:none">
+        <label>Admin Username</label>
+        <input type="text" id="a-user" required>
+        <label>Password</label>
+        <input type="password" id="a-pass" required>
+        <button class="btn" type="submit">Admin Login</button>
+    </form>
+
+    <div class="card">
+        <h3>Demo Accounts</h3>
+        <p>Student: ID <b>20240001</b> / password <b>1234</b></p>
+        <p>Admin: username <b>admin</b> / password <b>admin123</b></p>
+    </div>
+</div>
+       </main>
+    </div>
+    <footer>
+        <hr color="#555">
+        &copy;2026 FCAI-Capital university. <br>
+        Student Course Registration System. All rights reserved. <br>
+        <button id="reset-demo" class="btn small">Reset Demo Data</button>
+    </footer>
+    <script src="global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

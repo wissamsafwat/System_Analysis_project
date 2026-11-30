@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+    <header>
+        <section id="head">
+            <a href="profile.html" data-role="student">
+                <i class="fa-solid fa-user"></i>
+            </a>
+            <button id="theme-toggle">Toggle Theme</button>
+            <h2>Student Dashboard</h2>
+            <a href="#" class="logout-link" data-role="student admin">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </section>
+        <hr color="#555">
+    </header>
+    <div id="global">
+        <nav id="navigation">
+                <ul>
+                    <li data-role="student">
+                        <a href="dashboard.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="courses.html">
+                            <i class="fa-solid fa-book"></i>
+                            <span>Courses</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="schedule.html">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>My Schedule</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="profile.html">
+                            <i class="fa-solid fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="admin">
+                        <a href="admin.html">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>Admin Panel</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="guest">
+                        <a href="index.html">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>Login</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student admin">
+                        <a href="#" class="logout-link">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+        </nav>
+       <main>
+<h3 id="welcome"></h3>
+<div class="cards">
+    <div class="card"><i class="fa-solid fa-book"></i><h3 id="c-count">0</h3><p>Enrolled Courses</p></div>
+    <div class="card"><i class="fa-solid fa-clock"></i><h3 id="c-credits">0</h3><p>Total Credit Hours</p></div>
+    <div class="card"><i class="fa-solid fa-door-open"></i><h3 id="c-avail">0</h3><p>Available Courses</p></div>
+</div>
+<h3>Registration History</h3>
+<div class="table-box">
+    <table>
+        <thead><tr><th>Date</th><th>Course</th><th>Status</th><th>Reason</th></tr></thead>
+        <tbody id="history"></tbody>
+    </table>
+</div>
+       </main>
+    </div>
+    <footer>
+        <hr color="#555">
+        &copy;2026 FCAI-Capital university. <br>
+        Student Course Registration System. All rights reserved. <br>
+        <button id="reset-demo" class="btn small">Reset Demo Data</button>
+    </footer>
+    <script src="global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

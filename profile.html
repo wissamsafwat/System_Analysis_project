@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration - My Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile">
+    <header>
+        <section id="head">
+            <a href="profile.html" data-role="student">
+                <i class="fa-solid fa-user"></i>
+            </a>
+            <button id="theme-toggle">Toggle Theme</button>
+            <h2>Student Profile</h2>
+            <a href="#" class="logout-link" data-role="student admin">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </section>
+        <hr color="#555">
+    </header>
+    <div id="global">
+        <nav id="navigation">
+                <ul>
+                    <li data-role="student">
+                        <a href="dashboard.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="courses.html">
+                            <i class="fa-solid fa-book"></i>
+                            <span>Courses</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="schedule.html">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>My Schedule</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student">
+                        <a href="profile.html">
+                            <i class="fa-solid fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="admin">
+                        <a href="admin.html">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>Admin Panel</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="guest">
+                        <a href="index.html">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>Login</span>
+                        </a>
+                        <hr color="#555">
+                    </li>
+                    <li data-role="student admin">
+                        <a href="#" class="logout-link">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+        </nav>
+       <main>
+<p id="msg" class="msg"></p>
+<form id="profile-form" class="form card">
+    <label>Student ID</label>
+    <input type="text" id="p-id" disabled>
+    <label>Full Name</label>
+    <input type="text" id="p-name" disabled>
+    <label>Major</label>
+    <input type="text" id="p-major" disabled>
+    <label>Email</label>
+    <input type="email" id="p-email" required>
+    <label>Phone</label>
+    <input type="text" id="p-phone">
+    <label>Current Password (only if changing it)</label>
+    <input type="password" id="p-old">
+    <label>New Password</label>
+    <input type="password" id="p-new">
+    <button class="btn" type="submit">Save Changes</button>
+</form>
+       </main>
+    </div>
+    <footer>
+        <hr color="#555">
+        &copy;2026 FCAI-Capital university. <br>
+        Student Course Registration System. All rights reserved. <br>
+        <button id="reset-demo" class="btn small">Reset Demo Data</button>
+    </footer>
+    <script src="global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
