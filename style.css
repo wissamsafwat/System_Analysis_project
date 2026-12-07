@@ -236,7 +236,6 @@ main {
   box-shadow: 0px 2px 20px var(--hover-icon);
 }
 
-/* --- Course Registration System Styles --- */
 .auth-box {
   max-width: 480px;
   margin: 20px auto;
@@ -376,7 +375,6 @@ body.light .tab.active {
   font-size: 12px;
 }
 
-/* Fixed semantic danger / status colors across both themes */
 .btn.danger {
   background: #b8322a;
 }
@@ -469,7 +467,6 @@ th {
   height: 100%;
   background: var(--main-color);
 }
-/* Override native browser blue highlight inside <select> dropdowns */
 select option:checked {
   background: var(--main-color);
   color: white;
