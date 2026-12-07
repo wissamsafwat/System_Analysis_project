@@ -1,12 +1,8 @@
-// app.js - shared code for the Student Course Registration System
-// Everything is saved in localStorage so it works without a backend.
-
 var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu"];
 
 function load(key) { return JSON.parse(localStorage.getItem(key)); }
 function save(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 
-// stops html injection when we print user text
 function esc(text) {
     const d = document.createElement("div");
     d.textContent = text;
@@ -20,7 +16,6 @@ function showMsg(text, ok, id) {
     m.className = "msg " + (ok ? "ok" : "bad");
 }
 
-/* ---------------- sample data ---------------- */
 function makeCourse(code, title, dept, credits, prereq, days, start, end, instructor, capacity, description) {
     return { code, title, dept, credits, prereq, days, start, end, instructor, capacity, description };
 }
@@ -45,7 +40,6 @@ function initData(force) {
         { id: "20240003", name: "Youssef Ali", email: "youssef.ali@cu.edu.eg", phone: "01233445566", major: "Information Technology", password: "1234", completed: [] }
     ]);
 
-    // IT101 starts with 2/2 seats taken so "Course Full" can be tested
     save("enrollments", [
         { studentId: "20240001", code: "IS201" },
         { studentId: "20240002", code: "IT101" },
@@ -62,7 +56,6 @@ function initData(force) {
     localStorage.removeItem("session");
 }
 
-/* ---------------- helper functions ---------------- */
 function getSession() { return load("session"); }
 function logout() { localStorage.removeItem("session"); location.href = "index.html"; }
 function getCourse(code) { return load("courses").find(c => c.code === code); }
@@ -86,13 +79,11 @@ function addHistory(id, code, status, reason) {
     save("history", h);
 }
 
-// two courses clash if they share a day and the times overlap
 function timeClash(a, b) {
     const sharedDay = a.days.some(d => b.days.includes(d));
     return sharedDay && a.start < b.end && b.start < a.end;
 }
 
-// FR-7 + FR-8: register with all the checks
 function registerCourse(id, code) {
     const c = getCourse(code);
     const student = getStudent(id);
@@ -122,7 +113,6 @@ function registerCourse(id, code) {
     return { ok: true, reason: "Registration successful" };
 }
 
-// FR-9: drop (seats go up automatically because seats = capacity - enrolled)
 function dropCourse(id, code, by) {
     const list = load("enrollments").filter(e => !(e.studentId === id && e.code === code));
     save("enrollments", list);
@@ -134,21 +124,18 @@ function fillSelect(id, values, firstLabel) {
         values.map(v => '<option value="' + v + '">' + v + '</option>').join("");
 }
 
-/* ---------------- page start ---------------- */
 document.addEventListener("DOMContentLoaded", function () {
     initData(false);
     const page = document.body.dataset.page;
     const s = getSession();
     const role = s ? s.role : "guest";
 
-    // protect pages
     if (page !== "index") {
         if (!s) { location.href = "index.html"; return; }
         if (page === "admin" && role !== "admin") { location.href = "dashboard.html"; return; }
         if (page !== "admin" && role === "admin") { location.href = "admin.html"; return; }
     }
 
-    // hide nav items that this role should not see
     document.querySelectorAll("[data-role]").forEach(function (el) {
         if (!el.dataset.role.split(" ").includes(role)) el.style.display = "none";
     });
@@ -171,7 +158,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (pages[page]) pages[page](s);
 });
 
-/* ---------------- index.html (FR-1, FR-2) ---------------- */
 function initIndex() {
     const tabs = document.querySelectorAll(".tab");
     tabs.forEach(function (t) {
@@ -233,7 +219,6 @@ function initIndex() {
     });
 }
 
-/* ---------------- dashboard.html ---------------- */
 function initDashboard(s) {
     const st = getStudent(s.id);
     const mine = studentCourses(s.id);
@@ -254,7 +239,6 @@ function initDashboard(s) {
         '<tr><td colspan="4">No registration attempts yet. Go to Courses to register.</td></tr>';
 }
 
-/* ---------------- courses.html (FR-4, FR-5) ---------------- */
 function initCourses() {
     const courses = load("courses");
     fillSelect("dept", Array.from(new Set(courses.map(c => c.dept))), "All Departments");
@@ -299,7 +283,6 @@ function drawCourses() {
         '<tr><td colspan="7">No courses match your search.</td></tr>';
 }
 
-/* ---------------- course_details.html (FR-6) ---------------- */
 function initDetails(s) {
     const code = new URLSearchParams(location.search).get("code");
     if (!getCourse(code)) {
@@ -335,7 +318,6 @@ function drawDetails(code, s) {
     });
 }
 
-/* ---------------- schedule.html (FR-9, FR-10) ---------------- */
 function initSchedule() {
     document.getElementById("my-courses").addEventListener("click", function (e) {
         const b = e.target.closest(".drop-btn");
@@ -357,7 +339,6 @@ function drawSchedule() {
         '<tr><td colspan="6">You have no registered courses.</td></tr>';
     document.getElementById("total-credits").textContent = "Total registered credit hours: " + credits;
 
-    // weekly timetable, one row for every hour from 8 to 17
     let html = "";
     for (let h = 8; h < 17; h++) {
         const from = String(h).padStart(2, "0") + ":00";
@@ -372,7 +353,6 @@ function drawSchedule() {
     document.getElementById("timetable").innerHTML = html;
 }
 
-/* ---------------- profile.html (FR-3) ---------------- */
 function initProfile(s) {
     const st = getStudent(s.id);
     document.getElementById("p-id").value = st.id;
@@ -407,7 +387,6 @@ function initProfile(s) {
     });
 }
 
-/* ---------------- admin.html (FR-12 to FR-16) ---------------- */
 let editingCode = null;
 let managingId = null;
 
@@ -427,7 +406,6 @@ function resetCourseForm() {
     document.getElementById("save-btn").textContent = "Add Course";
 }
 
-// FR-12 add and FR-13 update
 function saveCourse(e) {
     e.preventDefault();
     const days = Array.from(document.querySelectorAll(".day-check:checked")).map(x => x.value);
@@ -485,7 +463,6 @@ function adminClick(e) {
         document.getElementById("save-btn").textContent = "Update Course";
         document.getElementById("course-form").scrollIntoView();
     } else if (act === "delete") {
-        // FR-14: block delete if students are enrolled
         const n = enrolledCount(code);
         if (n > 0) {
             alert("Cannot delete " + code + ": " + n + " student(s) are enrolled. Drop them first.");
@@ -517,20 +494,17 @@ function drawAdmin() {
     const courses = load("courses");
     const students = load("students");
 
-    // prerequisite dropdown in the form
     const prereq = document.getElementById("c-prereq");
     const keep = prereq.value;
     prereq.innerHTML = '<option value="None">None</option>' + courses.map(c => '<option value="' + c.code + '">' + c.code + "</option>").join("");
     prereq.value = keep || "None";
 
-    // courses table
     document.getElementById("admin-courses").innerHTML = courses.map(c =>
         "<tr><td>" + c.code + "</td><td>" + esc(c.title) + "</td><td>" + c.dept + "</td><td>" + c.credits + "</td><td>" + c.prereq +
         "</td><td>" + slot(c) + "</td><td>" + esc(c.instructor) + "</td><td>" + seatsLeft(c) + "/" + c.capacity + "</td><td>" +
         '<button class="btn small" data-act="edit" data-code="' + c.code + '">Edit</button> ' +
         '<button class="btn small danger" data-act="delete" data-code="' + c.code + '">Delete</button></td></tr>').join("");
 
-    // students table
     document.getElementById("admin-students").innerHTML = students.map(function (st) {
         const mine = studentCourses(st.id).map(c => c.code);
         return "<tr><td>" + st.id + "</td><td>" + esc(st.name) + "</td><td>" + esc(st.major) + "</td><td>" + esc(st.email) +
@@ -538,7 +512,6 @@ function drawAdmin() {
             '<button class="btn small" data-act="manage" data-id="' + st.id + '">Manage</button></td></tr>';
     }).join("");
 
-    // manage one student (FR-15)
     const box = document.getElementById("manage-box");
     const target = managingId ? getStudent(managingId) : null;
     if (target) {
@@ -556,7 +529,6 @@ function drawAdmin() {
         box.style.display = "none";
     }
 
-    // report (FR-16)
     document.getElementById("report").innerHTML = courses.map(function (c) {
         const n = enrolledCount(c.code);
         const pct = Math.round(n / c.capacity * 100);
